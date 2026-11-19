@@ -6,7 +6,7 @@
   "repository": "git@github.com:webdeveloperpr/react-redux-boilerplate.git",
   "scripts": {
     "start": "node ./node_modules/webpack-dev-server/bin/webpack-dev-server.js --inline",
-    "server": "nodemon server.js",
+    "server": "nodemon server/server.js",
     "test": "mocha --compilers js:babel-core/register --require ./config/test_helper.js --recursive ./src/**/*.spec.js",
     "test:watch": "npm run test -- --watch",
     "lint": "./node_modules/eslint/bin/eslint.js . --ext .js --ext .jsx || true",

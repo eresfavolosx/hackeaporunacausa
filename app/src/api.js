@@ -6,7 +6,7 @@ const headers = new Headers({
 });
 
 export const getFirstUser = () => {
-  return fetch(url + '/mentors', {
+  return fetch(`${url}/mentors`, {
     headers,
   }).then(res => res.json())
     .then(data => data)
@@ -14,7 +14,7 @@ export const getFirstUser = () => {
 };
 
 export const insertUser = () => {
-  fetch(url, {
+  return fetch(`${url}/mentors`, {
     method: 'post',
     headers,
     body: JSON.stringify({
