@@ -36,3 +36,9 @@ cd hackeaporunacausa
 npm install
 npm start
 ```
+
+### Verify the original prototype
+
+The app in this fork is the React scheduling prototype. The separate [static demo](https://github.com/eresfavolosx/novuworks/tree/master/subdomains/hackea) has its own release path.
+
+Use Node 22.15 or newer. Run `npm ci && npm test` in the root for the API, then repeat in `app/` for lint and the browser bundle. API tests use synthetic mentors and no database. For local use configure `MONGODB_URI`, run `npm start` in the root and run `npm start` in `app/` for the interface on port 8080.

@@ -1,5 +1,5 @@
 $date-color: rgb(91, 91, 91);
-@import "../../style/colors";
+@use "../../style/colors" as *;
 
 .appointment-wrapper {
   display: flex;

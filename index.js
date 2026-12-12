@@ -1,5 +1,4 @@
 const express = require('express');
-const bodyParser = require('body-parser');
 const app = express();
 const mongoose = require('mongoose');
 const api = require('./routes');
@@ -13,16 +12,6 @@ const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:8080,http:
 
 // Middlewares
 
-mongoose.connect(mongoUri, (err) => {
-  if (err) {
-    console.error(`Connection to database failed, ${err}`);
-    return;
-  }
-  console.log('Database connection established');
-});
-
-mongoose.Promise = global.Promise;
-
 app.use(cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) {
@@ -31,9 +20,18 @@ app.use(cors({
     return callback(new Error('Not allowed by CORS'));
   }
 }));
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use('/', api);
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`App listening on port: ${port}`));
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  mongoose.connect(mongoUri)
+    .then(() => app.listen(port, () => console.log('Listening on port', port)))
+    .catch(() => {
+      console.error('Database unavailable. Check MONGODB_URI and retry.');
+      process.exitCode = 1;
+    });
+}
+
+module.exports = app;

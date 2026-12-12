@@ -1,4 +1,4 @@
-@import "../../style/colors";
+@use "../../style/colors" as *;
 
 .details-wrapper {
   display: flex;

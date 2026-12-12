@@ -1,4 +1,4 @@
-@import "../../style/colors";
+@use "../../style/colors" as *;
 
 ::-webkit-scrollbar {
   display: none;
