@@ -1,5 +1,5 @@
 import React from 'react';
-import { Route, Router, browserHistory } from 'react-router';
+import { Route, Router, Redirect, browserHistory } from 'react-router';
 import App from './pages/App';
 import Appointments from './pages/Appointments';
 import AppointmentDetails from './pages/AppointmentDetails';
@@ -14,6 +14,7 @@ import Test from './pages/Test';
 export default (store) => {
   return (
     <Router history={browserHistory}>
+      <Redirect from="/index.html" to="/" />
       <Route path="/" component={App}>
         <Route path="/test" component={Test}/>
         <Route path="/profile" component={Profile}/>
