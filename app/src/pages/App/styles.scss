@@ -32,8 +32,9 @@ h6 {
 .app-wrapper {
   display: flex;
   height: 100vh;
+  height: 100dvh;
   flex-direction: column;
-  min-width: 340px;
+  min-width: 0;
 }
 
 .app-header {
@@ -48,13 +49,10 @@ h6 {
 }
 
 .app-footer {
-  height: 50px;
-  background: $primaryColor;
-}
-
-/* footer */
-.app-footer {
+  min-height: 50px;
+  background: #086089;
   display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .footer-btn {
@@ -64,13 +62,25 @@ h6 {
   font-size: 1.2em;
   padding: 0;
   margin: 0;
-  height: 100%;
 }
 
 .footer-link {
   color: #fff;
-  height: 100%;
   align-items: center;
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  text-decoration: none;
+  min-width: 0;
+  min-height: 50px;
+  overflow-wrap: anywhere;
+
+  span { font: 0.8rem Roboto, sans-serif; }
+  &.current { text-decoration: underline; }
+  &:focus { outline: 2px solid #fff; outline-offset: -4px; }
+}
+
+.page-status {
+  padding: 1rem;
+  text-align: center;
 }

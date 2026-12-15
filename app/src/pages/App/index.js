@@ -19,26 +19,30 @@ const childrenWithProps = (
 class App extends Component {
   constructor() {
     super();
-    this.state = {};
+    this.state = { loading: true };
   }
 
-  componentWillMount() {
-    getFirstUser().then(data => {
-      if (!data) {
-        return;
-      }
-
-      this.setState({ ...data[0] });
+  componentDidMount() {
+    this.request = new AbortController();
+    const { signal } = this.request;
+    getFirstUser(signal).then(mentor => {
+      if (!signal.aborted) this.setState({ ...mentor, loading: false });
+    }).catch(() => {
+      if (!signal.aborted) this.setState({ loading: false, error: true });
     });
+  }
+
+  componentWillUnmount() {
+    this.request.abort();
   }
 
   render() {
     return (
       <div className="app-wrapper">
         <Nav />
-        <div className="app-body">
+        <main className="app-body">
           {childrenWithProps(this.props.children, this.state)}
-        </div>
+        </main>
         <Footer/>
       </div>
     )

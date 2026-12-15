@@ -5,12 +5,12 @@ const headers = new Headers({
   'Content-Type': 'Application/json'
 });
 
-export const getFirstUser = () => {
-  return fetch(`${url}/mentors`, {
-    headers,
-  }).then(res => res.json())
-    .then(data => data)
-    .catch(error => error)
+export const getFirstUser = async signal => {
+  const response = await fetch(`${url}/mentors`, { signal });
+  if (!response.ok) throw new Error('Mentor request failed');
+  const mentors = await response.json();
+  if (!Array.isArray(mentors)) throw new Error('Invalid mentor response');
+  return mentors[0] || null;
 };
 
 export const insertUser = () => {

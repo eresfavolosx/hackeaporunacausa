@@ -2,33 +2,20 @@ import React from 'react';
 import { Link } from 'react-router';
 import './styles.scss';
 
-const FooterButton = ({ children, ...rest }) => {
-  return (
-    <button{...rest} className="footer-btn">
-      {children}
-    </button>
-  )
-};
+const FooterLink = ({ to, icon, children }) => (
+  <Link to={to} className="footer-btn footer-link" activeClassName="current">
+    <i className={`fa fa-${icon}`} aria-hidden="true" />
+    <span>{children}</span>
+  </Link>
+);
 
 const Footer = () => {
   return (
-    <div className="app-footer">
-      <FooterButton>
-        <Link to="/institutions" className="footer-link">
-          <i className="fa fa-institution" aria-hidden="true"></i>
-        </Link>
-      </FooterButton>
-      <FooterButton>
-        <Link to="/appointments" className="footer-link">
-          <i className="fa fa-calendar" aria-hidden="true"></i>
-        </Link>
-      </FooterButton>
-      <FooterButton>
-        <Link to="/profile" className="footer-link">
-          <i className="fa fa-user" aria-hidden="true"></i>
-        </Link>
-      </FooterButton>
-    </div>
+    <nav className="app-footer" aria-label="Navegación principal">
+      <FooterLink to="/institutions" icon="institution">Instituciones</FooterLink>
+      <FooterLink to="/appointments" icon="calendar">Citas</FooterLink>
+      <FooterLink to="/profile" icon="user">Perfil</FooterLink>
+    </nav>
   )
 };
 

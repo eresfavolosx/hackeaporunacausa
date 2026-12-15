@@ -41,4 +41,6 @@ npm start
 
 The app in this fork is the React scheduling prototype. The separate [static demo](https://github.com/eresfavolosx/novuworks/tree/master/subdomains/hackea) has its own release path.
 
-Use Node 22.15 or newer. Run `npm ci && npm test` in the root for the API, then repeat in `app/` for lint and the browser bundle. API tests use synthetic mentors and no database. For local use configure `MONGODB_URI`, run `npm start` in the root and run `npm start` in `app/` for the interface on port 8080.
+Use Node 22.15 or newer. Run `npm ci && npm test` in the root for the API, then repeat in `app/` for lint, route tests and the browser bundle. Tests use synthetic mentors and no database. For local use configure `MONGODB_URI`, run `npm start` in the root and run `npm start` in `app/` for the interface at `http://localhost:8080`.
+
+Use synthetic data in the prototype. Both public mentor GET endpoints return display names and appointment date strings. Anyone with access to the API can read those fields. The profile and calendar show the first returned mentor, with no signed-in account selection.

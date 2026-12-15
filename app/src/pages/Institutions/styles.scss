@@ -1,35 +1,37 @@
-@import url(http://weloveiconfonts.com/api/?family=entypo);
-@import url(http://fonts.googleapis.com/css?family=Roboto:400,500,700);
-
-.header1 {
-  padding-top: 40px;
-  padding-left: 25px;
-  text-align: center;
-  font-size: 36px;
-}
-
-.header2 {
-  padding-right: 10px;
-}
-
+// Native disclosures keep the entire description reachable by keyboard and at large text sizes.
 #list {
-  color: #fff;
-  position: relative;
+  color: #111;
+  overflow-wrap: anywhere;
+  font-family: Roboto, sans-serif;
 }
 
-.card-header-details .icon::before {
-  position: relative;
-  right: 7px;
-  top: 1px;
+#list h1 {
+  text-align: center;
+}
+
+#list details {
+  padding: 0 0 1px;
+}
+
+#list summary {
+  cursor: pointer;
+  padding: 1.5rem 1rem;
+  font-size: 1.5rem;
+}
+
+#list summary:focus {
+  outline: 3px solid currentColor;
+  outline-offset: -5px;
 }
 
 .institucion-text {
-  padding: 40px 20px 20px 20px;
-  line-height: 1.2;
+  padding: 1.25rem;
+  line-height: 1.5;
+  font-weight: 400;
 }
 
 .institution-image {
   margin: 0 auto;
   display: block;
-  width: 75%;
+  width: min(75%, 26rem);
 }
